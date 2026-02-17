@@ -85,15 +85,15 @@ You can use different MySQL databases for different projects by using **project-
 }
 ```
 
-Replace `/absolute/path/to/your/project/.env` with the absolute path to your project's `.env` file (e.g., `/Users/you/projectA/.env`). The image `ayushsingh/mysql-mcp-server:latest` is available on [Docker Hub](https://hub.docker.com/r/ayushsingh/mysql-mcp-server).
+Replace `/absolute/path/to/your/project/.env` with the absolute path to your project's `.env` file (e.g., `/Users/you/projectA/.env`). The image `ayush1184docker/mysql-mcp-server:latest` is available on [Docker Hub](https://hub.docker.com/r/ayush1184docker/mysql-mcp-server).
 
 2. Use the image from Docker Hub or build locally:
 ```bash
 # From Docker Hub (recommended):
-docker pull ayushsingh/mysql-mcp-server:latest
+docker pull ayush1184docker/mysql-mcp-server:latest
 
 # Or build locally:
-docker build -t ayushsingh/mysql-mcp-server:latest /path/to/MySQL-MCP-Server
+docker build -t ayush1184docker/mysql-mcp-server:latest /path/to/MySQL-MCP-Server
 ```
 
 3. **If MySQL runs on your host machine** (not in Docker), set in your project's `.env`:
@@ -153,10 +153,10 @@ You can build and run the server in Docker so you don't need Python or dependenc
 
 ```bash
 # Pull from Docker Hub (recommended):
-docker pull ayushsingh/mysql-mcp-server:latest
+docker pull ayush1184docker/mysql-mcp-server:latest
 
 # Or build locally:
-docker build -t ayushsingh/mysql-mcp-server:latest .
+docker build -t ayush1184docker/mysql-mcp-server:latest .
 ```
 
 Or with Compose:
@@ -191,12 +191,12 @@ docker compose run --rm mysql-mcp-server
    Or run the image directly:
 
 ```bash
-docker run --rm -i --env-file .env ayushsingh/mysql-mcp-server:latest
+docker run --rm -i --env-file .env ayush1184docker/mysql-mcp-server:latest
 ```
 
 4. **Use with Cursor via Docker**
 
-- Pull the image once: `docker pull ayushsingh/mysql-mcp-server:latest` (or build locally).
+- Pull the image once: `docker pull ayush1184docker/mysql-mcp-server:latest` (or build locally).
 - In Cursor MCP settings, use the Docker-based config from `examples/cursor-docker.json`.
 - Set `--env-file` to the **absolute path** to your `.env` (e.g. `/Users/you/MySQL MCP Server/.env`).
 

@@ -1,6 +1,6 @@
 # MySQL MCP Server - Production Docker image
 # Author: Ayush Singh
-# https://hub.docker.com/r/ayushsingh/mysql-mcp-server
+# https://hub.docker.com/r/ayush1184docker/mysql-mcp-server
 
 FROM python:3.11-slim
 

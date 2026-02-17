@@ -8,7 +8,7 @@ services:
   # MCP server (use with: docker compose run --rm mysql-mcp-server)
   mysql-mcp-server:
     build: .
-    image: ayushsingh/mysql-mcp-server:latest
+    image: ayush1184docker/mysql-mcp-server:latest
     env_file: .env
     stdin_open: true   # Required for MCP stdio
     tty: false

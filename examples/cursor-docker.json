@@ -8,7 +8,7 @@
         "-i",
         "--env-file",
         "/absolute/path/to/your/project/.env",
-        "ayushsingh/mysql-mcp-server:latest"
+        "ayush1184docker/mysql-mcp-server:latest"
       ]
     }
   }

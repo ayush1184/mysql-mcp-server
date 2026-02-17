@@ -27,8 +27,8 @@ A comprehensive Model Context Protocol (MCP) server for MySQL databases with Lan
 Pull the image from Docker Hub and run with your `.env`:
 
 ```bash
-docker pull ayushsingh/mysql-mcp-server:latest
-docker run --rm -i --env-file /path/to/your/.env ayushsingh/mysql-mcp-server:latest
+docker pull ayush1184docker/mysql-mcp-server:latest
+docker run --rm -i --env-file /path/to/your/.env ayush1184docker/mysql-mcp-server:latest
 ```
 
 See [DOCKER.md](DOCKER.md) for build, push, and Cursor integration details.
@@ -354,11 +354,11 @@ See the `examples/` directory for:
 To build and push the image as **Ayush Singh** (or your Docker Hub username):
 
 ```bash
-docker build -t ayushsingh/mysql-mcp-server:1.0.0 .
-docker tag ayushsingh/mysql-mcp-server:1.0.0 ayushsingh/mysql-mcp-server:latest
+docker build -t ayush1184docker/mysql-mcp-server:1.0.0 .
+docker tag ayush1184docker/mysql-mcp-server:1.0.0 ayush1184docker/mysql-mcp-server:latest
 docker login
-docker push ayushsingh/mysql-mcp-server:latest
-docker push ayushsingh/mysql-mcp-server:1.0.0
+docker push ayush1184docker/mysql-mcp-server:latest
+docker push ayush1184docker/mysql-mcp-server:1.0.0
 ```
 
 See [DOCKER.md](DOCKER.md) for full details.

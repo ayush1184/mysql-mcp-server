@@ -6,16 +6,16 @@ This document describes how to build, run, and publish the MySQL MCP Server Dock
 
 ## Pull from Docker Hub
 
-If the image is published under `ayushsingh/mysql-mcp-server`:
+The image is published under `ayush1184docker/mysql-mcp-server`:
 
 ```bash
-docker pull ayushsingh/mysql-mcp-server:latest
+docker pull ayush1184docker/mysql-mcp-server:latest
 ```
 
 Run with your own `.env` (use absolute path):
 
 ```bash
-docker run --rm -i --env-file /path/to/your/.env ayushsingh/mysql-mcp-server:latest
+docker run --rm -i --env-file /path/to/your/.env ayush1184docker/mysql-mcp-server:latest
 ```
 
 Or pass environment variables directly:
@@ -27,19 +27,19 @@ docker run --rm -i \
   -e MYSQL_USER=root \
   -e MYSQL_PASSWORD=your_password \
   -e MYSQL_DATABASE=your_database \
-  ayushsingh/mysql-mcp-server:latest
+  ayush1184docker/mysql-mcp-server:latest
 ```
 
 ## Build locally
 
 ```bash
-docker build -t ayushsingh/mysql-mcp-server:latest .
+docker build -t ayush1184docker/mysql-mcp-server:latest .
 ```
 
 Or with version tag:
 
 ```bash
-docker build -t ayushsingh/mysql-mcp-server:1.0.0 .
+docker build -t ayush1184docker/mysql-mcp-server:1.0.0 .
 ```
 
 ## Push to Docker Hub
@@ -55,18 +55,18 @@ docker build -t ayushsingh/mysql-mcp-server:1.0.0 .
 3. **Tag the image** (if you built with a different tag):
 
    ```bash
-   docker tag mysql-mcp-server:latest ayushsingh/mysql-mcp-server:latest
-   docker tag mysql-mcp-server:latest ayushsingh/mysql-mcp-server:1.0.0
+   docker tag mysql-mcp-server:latest ayush1184docker/mysql-mcp-server:latest
+   docker tag mysql-mcp-server:latest ayush1184docker/mysql-mcp-server:1.0.0
    ```
 
 4. **Push:**
 
    ```bash
-   docker push ayushsingh/mysql-mcp-server:latest
-   docker push ayushsingh/mysql-mcp-server:1.0.0
+   docker push ayush1184docker/mysql-mcp-server:latest
+   docker push ayush1184docker/mysql-mcp-server:1.0.0
    ```
 
-Replace `ayushsingh` with your Docker Hub username if different.
+Use your Docker Hub username in the image name if you use a different account.
 
 ## Use with Cursor (Docker Hub image)
 
@@ -83,7 +83,7 @@ In your project's `.cursor/mcp.json`:
         "-i",
         "--env-file",
         "/absolute/path/to/your/project/.env",
-        "ayushsingh/mysql-mcp-server:latest"
+        "ayush1184docker/mysql-mcp-server:latest"
       ]
     }
   }
@@ -104,4 +104,4 @@ docker compose up -d mysql
 docker compose run --rm mysql-mcp-server
 ```
 
-The compose file uses the image name `ayushsingh/mysql-mcp-server:latest` so that after pushing to Docker Hub you can use `docker compose pull` and `docker compose run --rm mysql-mcp-server` without building.
+The compose file uses the image name `ayush1184docker/mysql-mcp-server:latest` so that after pushing to Docker Hub you can use `docker compose pull` and `docker compose run --rm mysql-mcp-server` without building.
