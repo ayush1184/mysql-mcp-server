@@ -1,0 +1,59 @@
+# MySQL MCP Server - Docker Compose
+# Author: Ayush Singh
+# Use this to build and run the MCP server. MySQL can be in this compose or on your host.
+
+version: "3.8"
+
+services:
+  # MCP server (use with: docker compose run --rm mysql-mcp-server)
+  mysql-mcp-server:
+    build: .
+    image: ayushsingh/mysql-mcp-server:latest
+    env_file: .env
+    stdin_open: true   # Required for MCP stdio
+    tty: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Use MYSQL_HOST=mysql when MySQL runs in this compose; use host.docker.internal when MySQL is on host
+    environment:
+      - MYSQL_HOST=${MYSQL_HOST:-mysql}
+      - MYSQL_PORT=${MYSQL_PORT:-3306}
+      - MYSQL_USER=${MYSQL_USER:-root}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_READ_ONLY=${MYSQL_READ_ONLY:-false}
+      - MYSQL_ALLOW_DDL=${MYSQL_ALLOW_DDL:-false}
+      - MYSQL_ALLOW_DELETE=${MYSQL_ALLOW_DELETE:-false}
+    networks:
+      - mysql-mcp-network
+
+  # Optional: MySQL 8.0 for local development. Start with: docker compose up -d mysql
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-mcp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-mcp_db}
+      MYSQL_USER: ${MYSQL_USER:-root}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mysql-mcp-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  mysql-mcp-network:
+    driver: bridge

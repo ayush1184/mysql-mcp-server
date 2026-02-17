@@ -1,0 +1,51 @@
+# Git and IDE
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+*.swo
+
+# Environment (mount or pass at run time; do not bake in)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv
+.venv
+env
+ENV
+*.egg-info
+.eggs
+dist
+build
+*.egg
+
+# Tests and docs (not needed in runtime image)
+tests
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.mypy_cache
+
+# Docs (optional: remove if you want them in image)
+*.md
+!README.md
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+logs

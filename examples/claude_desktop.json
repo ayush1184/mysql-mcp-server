@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "mysql": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.server"
+      ],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "your_password",
+        "MYSQL_DATABASE": "your_database",
+        "MYSQL_POOL_SIZE": "10",
+        "MYSQL_QUERY_TIMEOUT": "30",
+        "MYSQL_SSL_ENABLED": "false",
+        "MYSQL_READ_ONLY": "false",
+        "MYSQL_ALLOW_DDL": "false",
+        "MYSQL_ALLOW_DELETE": "false",
+        "MYSQL_RATE_LIMIT": "100",
+        "MYSQL_LOG_QUERIES": "false",
+        "MYSQL_LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
